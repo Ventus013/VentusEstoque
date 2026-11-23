@@ -1,4 +1,4 @@
-package estoque.ventus.VentusEstoque.produto.dto;
+package estoque.ventus.VentusEstoque.product.dto;
 
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 
-public record ProdutoDtoCreate (
+public record ProductDtoCreate(
     @NotBlank
     String name,
 
