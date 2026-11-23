@@ -1,6 +1,9 @@
-package estoque.ventus.VentusEstoque.produto.model;
+package estoque.ventus.VentusEstoque.product.model;
 
-import estoque.ventus.VentusEstoque.exception.ProdutoInactiveException;
+import estoque.ventus.VentusEstoque.exception.ProductInactiveException;
+import estoque.ventus.VentusEstoque.exception.InvalidQuantityException;
+import estoque.ventus.VentusEstoque.exception.InsufficientStockException;
+import estoque.ventus.VentusEstoque.exception.StockOverflowException;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -53,6 +56,34 @@ public class Produto {
     @Column(nullable = false)
     private Integer quantity = 0;
 
+    private void validateStock(Integer quantity) {
+        if (quantity == null || quantity <= 0) {
+            throw new InvalidQuantityException("Quantidade deve ser maior que ZERO!");
+        }
+    }
+
+    public void addStock(Integer quantity) {
+        validateActive();
+        validateStock(quantity);
+
+        if (quantity > Integer.MAX_VALUE - this.quantity) {
+            throw new StockOverflowException("Limite máximo de estoque atingido!");
+        }
+
+        this.quantity += quantity;
+    }
+
+    public void removeStock(Integer quantity) {
+        validateActive();
+        validateStock(quantity);
+
+        if (this.quantity < quantity) {
+            throw new InsufficientStockException("Não é possivel retirar mais do que tem no estoque!");
+        }
+
+        this.quantity -= quantity;
+    }
+
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
@@ -90,7 +121,7 @@ public class Produto {
 
     private void validateActive() {
         if (!this.active) {
-            throw new ProdutoInactiveException("Produto está inativo");
+            throw new ProductInactiveException("Produto está inativo");
         }
     }
 

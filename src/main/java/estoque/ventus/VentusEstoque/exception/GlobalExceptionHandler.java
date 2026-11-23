@@ -25,17 +25,17 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(status).body(error);
     }
 
-    @ExceptionHandler(ProdutoNotFoundException.class)
+    @ExceptionHandler(ProductNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleProductNotFound(
-            ProdutoNotFoundException exception
+            ProductNotFoundException exception
     ) {
 
         return this.buildErrorResponse(HttpStatus.NOT_FOUND, exception.getMessage());
     }
 
-    @ExceptionHandler(ProdutoInactiveException.class)
-    public ResponseEntity<ErrorResponse> handlerProdutoInactiveException(
-            ProdutoInactiveException exception
+    @ExceptionHandler(ProductInactiveException.class)
+    public ResponseEntity<ErrorResponse> handlerProductInactiveException(
+            ProductInactiveException exception
     ) {
         return this.buildErrorResponse(HttpStatus.CONFLICT, exception.getMessage());
     }
@@ -62,6 +62,27 @@ public class GlobalExceptionHandler {
 
         String message = String.join(" ; ", messages);
 
-        return buildErrorResponse(HttpStatus.BAD_REQUEST, message);
+        return this.buildErrorResponse(HttpStatus.BAD_REQUEST, message);
+    }
+
+    @ExceptionHandler(InvalidQuantityException.class)
+    public ResponseEntity<ErrorResponse> handlerInvalidQuantityException(
+            InvalidQuantityException exception
+    ) {
+        return this.buildErrorResponse(HttpStatus.BAD_REQUEST, exception.getMessage());
+    }
+
+    @ExceptionHandler(StockOverflowException.class)
+    public ResponseEntity<ErrorResponse> handlerStockOverflowException(
+            StockOverflowException exception
+    ) {
+        return this.buildErrorResponse(HttpStatus.CONFLICT, exception.getMessage());
+    }
+
+    @ExceptionHandler(InsufficientStockException.class)
+    public ResponseEntity<ErrorResponse> handlerInsufficientStockException(
+            InsufficientStockException exception
+    ) {
+        return this.buildErrorResponse(HttpStatus.CONFLICT, exception.getMessage());
     }
 }

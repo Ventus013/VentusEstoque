@@ -1,40 +1,40 @@
-package estoque.ventus.VentusEstoque.produto;
+package estoque.ventus.VentusEstoque.product;
 
-import estoque.ventus.VentusEstoque.exception.ProdutoNotFoundException;
+import estoque.ventus.VentusEstoque.exception.ProductNotFoundException;
 import estoque.ventus.VentusEstoque.exception.SkuAlreadyExistsException;
-import estoque.ventus.VentusEstoque.produto.dto.ProdutoDtoCreate;
-import estoque.ventus.VentusEstoque.produto.dto.ProdutoDtoUpdate;
-import estoque.ventus.VentusEstoque.produto.model.Produto;
+import estoque.ventus.VentusEstoque.product.dto.ProductDtoCreate;
+import estoque.ventus.VentusEstoque.product.dto.ProductDtoUpdate;
+import estoque.ventus.VentusEstoque.product.model.Produto;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
 @Service
-public class ProdutoService {
-    private final ProdutoRepository produtoRepository;
+public class ProductService {
+    private final ProductRepository productRepository;
 
-    public ProdutoService(ProdutoRepository produtoRepository) {
-        this.produtoRepository = produtoRepository;
+    public ProductService(ProductRepository productRepository) {
+        this.productRepository = productRepository;
     }
 
     private Produto findProductByIdOrThrow(Long id) {
-        Optional<Produto> existProduct = produtoRepository.findById(id);
+        Optional<Produto> existProduct = productRepository.findById(id);
 
         if (existProduct.isEmpty()) {
-            throw new ProdutoNotFoundException("Produto não encontrado");
+            throw new ProductNotFoundException("Produto não encontrado");
         }
 
         return existProduct.get();
     }
 
     public List<Produto> findByActiveTrue() {
-        return produtoRepository.findByActiveTrue();
+        return productRepository.findByActiveTrue();
     }
 
-    public Produto create(ProdutoDtoCreate dtoCreate) {
+    public Produto create(ProductDtoCreate dtoCreate) {
 
-        boolean existSku = produtoRepository.existsBySku(dtoCreate.sku());
+        boolean existSku = productRepository.existsBySku(dtoCreate.sku());
 
         if (existSku) {
             throw new SkuAlreadyExistsException("Produto já cadastrado");
@@ -47,10 +47,10 @@ public class ProdutoService {
                 dtoCreate.price()
         );
 
-        return produtoRepository.save(newProduct);
+        return productRepository.save(newProduct);
     }
 
-    public Produto update(ProdutoDtoUpdate dtoUpdate, Long id) {
+    public Produto update(ProductDtoUpdate dtoUpdate, Long id) {
         Produto produto = findProductByIdOrThrow(id);
 
         if (dtoUpdate.name() != null) {
@@ -65,7 +65,7 @@ public class ProdutoService {
             produto.setPrice(dtoUpdate.price());
         }
 
-        return produtoRepository.save(produto);
+        return productRepository.save(produto);
 
     }
 
@@ -74,6 +74,6 @@ public class ProdutoService {
 
         produto.deactivate();
 
-        produtoRepository.save(produto);
+        productRepository.save(produto);
     }
 }
