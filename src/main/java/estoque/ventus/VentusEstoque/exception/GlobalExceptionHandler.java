@@ -85,4 +85,11 @@ public class GlobalExceptionHandler {
     ) {
         return this.buildErrorResponse(HttpStatus.CONFLICT, exception.getMessage());
     }
+
+    @ExceptionHandler(InvalidMovementTypeException.class)
+    public ResponseEntity<ErrorResponse> handlerInvalidMovementTypeException(
+            InvalidMovementTypeException exception
+    ) {
+        return this.buildErrorResponse(HttpStatus.BAD_REQUEST, exception.getMessage());
+    }
 }

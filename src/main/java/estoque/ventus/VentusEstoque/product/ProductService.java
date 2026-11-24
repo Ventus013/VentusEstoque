@@ -3,8 +3,10 @@ package estoque.ventus.VentusEstoque.product;
 import estoque.ventus.VentusEstoque.exception.ProductNotFoundException;
 import estoque.ventus.VentusEstoque.exception.SkuAlreadyExistsException;
 import estoque.ventus.VentusEstoque.product.dto.ProductDtoCreate;
+import estoque.ventus.VentusEstoque.product.dto.ProductDtoResponse;
 import estoque.ventus.VentusEstoque.product.dto.ProductDtoUpdate;
-import estoque.ventus.VentusEstoque.product.model.Produto;
+import estoque.ventus.VentusEstoque.product.mapper.ProductMapper;
+import estoque.ventus.VentusEstoque.product.model.Product;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,8 +20,8 @@ public class ProductService {
         this.productRepository = productRepository;
     }
 
-    private Produto findProductByIdOrThrow(Long id) {
-        Optional<Produto> existProduct = productRepository.findById(id);
+    public Product findProductByIdOrThrow(Long id) {
+        Optional<Product> existProduct = productRepository.findById(id);
 
         if (existProduct.isEmpty()) {
             throw new ProductNotFoundException("Produto não encontrado");
@@ -28,11 +30,13 @@ public class ProductService {
         return existProduct.get();
     }
 
-    public List<Produto> findByActiveTrue() {
-        return productRepository.findByActiveTrue();
+    public List<ProductDtoResponse> findByActiveTrue() {
+        List<Product> productsList = productRepository.findByActiveTrue();
+
+        return productsList.stream().map(ProductMapper::toResponse).toList();
     }
 
-    public Produto create(ProductDtoCreate dtoCreate) {
+    public ProductDtoResponse create(ProductDtoCreate dtoCreate) {
 
         boolean existSku = productRepository.existsBySku(dtoCreate.sku());
 
@@ -40,18 +44,20 @@ public class ProductService {
             throw new SkuAlreadyExistsException("Produto já cadastrado");
         }
 
-        Produto newProduct = new Produto(
+        Product newProduct = new Product(
                 dtoCreate.name(),
                 dtoCreate.sku(),
                 dtoCreate.category(),
                 dtoCreate.price()
         );
 
-        return productRepository.save(newProduct);
+        Product product = productRepository.save(newProduct);
+
+        return ProductMapper.toResponse(product);
     }
 
-    public Produto update(ProductDtoUpdate dtoUpdate, Long id) {
-        Produto produto = findProductByIdOrThrow(id);
+    public ProductDtoResponse update(ProductDtoUpdate dtoUpdate, Long id) {
+        Product produto = findProductByIdOrThrow(id);
 
         if (dtoUpdate.name() != null) {
             produto.setName(dtoUpdate.name());
@@ -65,15 +71,17 @@ public class ProductService {
             produto.setPrice(dtoUpdate.price());
         }
 
-        return productRepository.save(produto);
+        Product product = productRepository.save(produto);
+
+        return ProductMapper.toResponse(product);
 
     }
 
     public void disable(Long id) {
-        Produto produto = findProductByIdOrThrow(id);
+        Product product = findProductByIdOrThrow(id);
 
-        produto.deactivate();
+        product.deactivate();
 
-        productRepository.save(produto);
+        productRepository.save(product);
     }
 }

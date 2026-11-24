@@ -15,10 +15,10 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "produtos")
+@Table(name = "products")
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class Produto {
+public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -56,7 +56,7 @@ public class Produto {
     @Column(nullable = false)
     private Integer quantity = 0;
 
-    private void validateStock(Integer quantity) {
+    private static void validateStock(Integer quantity) {
         if (quantity == null || quantity <= 0) {
             throw new InvalidQuantityException("Quantidade deve ser maior que ZERO!");
         }
@@ -131,7 +131,7 @@ public class Produto {
     @UpdateTimestamp
     private LocalDateTime updateAt;
 
-    public Produto(String name, String sku, String category, BigDecimal price) {
+    public Product(String name, String sku, String category, BigDecimal price) {
         validatePrice(price);
         validateName(name);
         validateSku(sku);
