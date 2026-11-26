@@ -92,4 +92,18 @@ public class GlobalExceptionHandler {
     ) {
         return this.buildErrorResponse(HttpStatus.BAD_REQUEST, exception.getMessage());
     }
+
+    @ExceptionHandler(EmailAlreadyExistsException.class)
+    public ResponseEntity<ErrorResponse> handlerEmailAlreadyExistsException(
+            EmailAlreadyExistsException exception
+    ) {
+        return this.buildErrorResponse(HttpStatus.CONFLICT, exception.getMessage());
+    }
+
+    @ExceptionHandler(UserInactiveException.class)
+    public ResponseEntity<ErrorResponse> handlerUserInactiveException(
+            UserInactiveException exception
+    ) {
+        return this.buildErrorResponse(HttpStatus.CONFLICT, exception.getMessage());
+    }
 }

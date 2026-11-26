@@ -7,15 +7,15 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 public record StockMovementDtoCreate (
-   @NotNull
-   @Positive
+   @NotNull(message = "Produto é obrigatório")
+   @Positive(message = "Produto deve ter um identificador válido")
    Long productId,
 
-   @NotNull
-   @Min(1)
+   @NotNull(message = "Quantidade é obrigatório")
+   @Min(value = 1, message = "Quantidade deve ser maior que ZERO")
    Integer quantity,
 
-   @NotNull
+   @NotNull(message = "Tipo é obrigatório")
    MovementType type
 
 ) {}

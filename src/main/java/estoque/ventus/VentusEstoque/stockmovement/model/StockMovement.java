@@ -3,6 +3,7 @@ package estoque.ventus.VentusEstoque.stockmovement.model;
 import estoque.ventus.VentusEstoque.exception.InvalidMovementTypeException;
 import estoque.ventus.VentusEstoque.exception.InvalidQuantityException;
 import estoque.ventus.VentusEstoque.product.model.Product;
+import estoque.ventus.VentusEstoque.users.model.User;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -51,6 +52,10 @@ public class StockMovement {
 
     @CreationTimestamp
     private LocalDateTime createdAt;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
     public StockMovement(
             Product product,
