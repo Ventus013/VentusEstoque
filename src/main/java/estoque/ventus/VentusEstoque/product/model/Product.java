@@ -129,7 +129,7 @@ public class Product {
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
-    private LocalDateTime updateAt;
+    private LocalDateTime updatedAt;
 
     public Product(String name, String sku, String category, BigDecimal price) {
         validatePrice(price);

@@ -15,7 +15,7 @@ public class ProductMapper {
                 product.getQuantity(),
                 product.isActive(),
                 product.getCreatedAt(),
-                product.getUpdateAt()
+                product.getUpdatedAt()
         );
     }
 }
