@@ -9,6 +9,6 @@ public record ProductDtoUpdate(
 
         String category,
 
-        @DecimalMin("0.00")
+        @DecimalMin(value = "0.00", message = "Preço deve ser maior que ZERO")
         BigDecimal price
 ) {}

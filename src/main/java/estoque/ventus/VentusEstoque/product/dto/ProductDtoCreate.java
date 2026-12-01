@@ -8,18 +8,18 @@ import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 
 public record ProductDtoCreate(
-    @NotBlank
+    @NotBlank(message = "Nome é obrigatório")
     String name,
 
-    @NotBlank
-    @Size(max = 150)
+    @NotBlank(message = "Código é obrigatório")
+    @Size(max = 150, message = "Deve conter no máximo 150 caracteres")
     String sku,
 
-    @NotBlank
+    @NotBlank(message = "Categoria é obrigatório")
     String category,
 
-    @NotNull
-    @DecimalMin("0.00")
+    @NotNull(message = "Preço é obrigatório")
+    @DecimalMin(value = "0.00", message = "Preço deve ser maior que ZERO")
     BigDecimal price
 
 ) {}

@@ -85,4 +85,39 @@ public class GlobalExceptionHandler {
     ) {
         return this.buildErrorResponse(HttpStatus.CONFLICT, exception.getMessage());
     }
+
+    @ExceptionHandler(InvalidMovementTypeException.class)
+    public ResponseEntity<ErrorResponse> handlerInvalidMovementTypeException(
+            InvalidMovementTypeException exception
+    ) {
+        return this.buildErrorResponse(HttpStatus.BAD_REQUEST, exception.getMessage());
+    }
+
+    @ExceptionHandler(EmailAlreadyExistsException.class)
+    public ResponseEntity<ErrorResponse> handlerEmailAlreadyExistsException(
+            EmailAlreadyExistsException exception
+    ) {
+        return this.buildErrorResponse(HttpStatus.CONFLICT, exception.getMessage());
+    }
+
+    @ExceptionHandler(UserInactiveException.class)
+    public ResponseEntity<ErrorResponse> handlerUserInactiveException(
+            UserInactiveException exception
+    ) {
+        return this.buildErrorResponse(HttpStatus.FORBIDDEN, exception.getMessage());
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<ErrorResponse> handlerInvalidCredentialsException(
+            InvalidCredentialsException exception
+    ) {
+        return this.buildErrorResponse(HttpStatus.UNAUTHORIZED, exception.getMessage());
+    }
+
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handlerUserNotExistException(
+            UserNotFoundException exception
+    ) {
+        return this.buildErrorResponse(HttpStatus.NOT_FOUND, exception.getMessage());
+    }
 }
