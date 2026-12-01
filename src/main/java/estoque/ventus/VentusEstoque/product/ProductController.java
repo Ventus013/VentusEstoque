@@ -3,13 +3,17 @@ package estoque.ventus.VentusEstoque.product;
 import estoque.ventus.VentusEstoque.product.dto.ProductDtoCreate;
 import estoque.ventus.VentusEstoque.product.dto.ProductDtoResponse;
 import estoque.ventus.VentusEstoque.product.dto.ProductDtoUpdate;
-import estoque.ventus.VentusEstoque.product.model.Product;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.PositiveOrZero;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/products")
@@ -21,8 +25,13 @@ public class ProductController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ProductDtoResponse>> findByActiveTrue() {
-        List<ProductDtoResponse> products = productService.findByActiveTrue();
+    public ResponseEntity<Page<ProductDtoResponse>> findByActiveTrue(
+            @RequestParam(defaultValue = "0") @PositiveOrZero int page,
+            @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size
+    ) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by("id").ascending());
+
+        Page<ProductDtoResponse> products = productService.findByActiveTrue(pageable);
 
         return ResponseEntity.ok(products);
     }
@@ -31,9 +40,9 @@ public class ProductController {
     public ResponseEntity<ProductDtoResponse> createProduct(
             @RequestBody @Valid ProductDtoCreate dtoCreate
     ) {
-        ProductDtoResponse produto = productService.create(dtoCreate);
+        ProductDtoResponse product = productService.create(dtoCreate);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(produto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(product);
     }
 
     @PatchMapping("/{id}")

@@ -1,7 +1,9 @@
 package estoque.ventus.VentusEstoque.product;
 
 import estoque.ventus.VentusEstoque.product.model.Product;
+import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
@@ -9,5 +11,5 @@ public interface ProductRepository extends JpaRepository<Product, Long>{
 
     boolean existsBySku(String sku);
 
-    List<Product> findByActiveTrue();
+    Page<Product> findByActiveTrue(Pageable pageable);
 }

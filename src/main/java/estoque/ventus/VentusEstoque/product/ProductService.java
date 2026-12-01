@@ -7,6 +7,8 @@ import estoque.ventus.VentusEstoque.product.dto.ProductDtoResponse;
 import estoque.ventus.VentusEstoque.product.dto.ProductDtoUpdate;
 import estoque.ventus.VentusEstoque.product.mapper.ProductMapper;
 import estoque.ventus.VentusEstoque.product.model.Product;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,6 +19,7 @@ public class ProductService {
     private final ProductRepository productRepository;
 
     public ProductService(ProductRepository productRepository) {
+
         this.productRepository = productRepository;
     }
 
@@ -30,10 +33,10 @@ public class ProductService {
         return existProduct.get();
     }
 
-    public List<ProductDtoResponse> findByActiveTrue() {
-        List<Product> productsList = productRepository.findByActiveTrue();
+    public Page<ProductDtoResponse> findByActiveTrue(Pageable pageable) {
+        Page<Product> products = productRepository.findByActiveTrue(pageable);
 
-        return productsList.stream().map(ProductMapper::toResponse).toList();
+        return products.map(ProductMapper::toResponse);
     }
 
     public ProductDtoResponse create(ProductDtoCreate dtoCreate) {

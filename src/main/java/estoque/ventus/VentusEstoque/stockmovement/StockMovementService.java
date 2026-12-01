@@ -8,25 +8,34 @@ import estoque.ventus.VentusEstoque.stockmovement.dto.StockMovementDtoResponse;
 import estoque.ventus.VentusEstoque.stockmovement.mapper.StockMovementMapper;
 import estoque.ventus.VentusEstoque.stockmovement.model.MovementType;
 import estoque.ventus.VentusEstoque.stockmovement.model.StockMovement;
+import estoque.ventus.VentusEstoque.users.UserService;
+import estoque.ventus.VentusEstoque.users.model.User;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Optional;
 
 @Service
 public class StockMovementService {
 
     private final StockMovementRepository stockMovementRepository;
     private final ProductService productService;
+    private final UserService userService;
 
     public StockMovementService(
             StockMovementRepository stockMovementRepository,
-            ProductService productService
+            ProductService productService,
+            UserService userService
             ) {
         this.stockMovementRepository = stockMovementRepository;
         this.productService = productService;
+        this.userService = userService;
     }
 
     @Transactional
-    public StockMovementDtoResponse create(StockMovementDtoCreate dtoCreate) {
+    public StockMovementDtoResponse create(StockMovementDtoCreate dtoCreate, Long userId) {
+        User user = this.userService.findActiveUserByIdOrThrow(userId);
+
         Product productExist = this.productService.findProductByIdOrThrow(dtoCreate.productId());
 
        if (dtoCreate.type() == MovementType.INBOUND) {
@@ -40,7 +49,8 @@ public class StockMovementService {
        StockMovement newStockMovement = new StockMovement(
                productExist,
                dtoCreate.quantity(),
-               dtoCreate.type()
+               dtoCreate.type(),
+               user
        );
 
        StockMovement stockMovement = stockMovementRepository.save(newStockMovement);

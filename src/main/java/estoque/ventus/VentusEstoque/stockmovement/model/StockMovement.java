@@ -57,18 +57,29 @@ public class StockMovement {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
+    private void validateUser(User user) {
+        if (user == null) {
+            throw new IllegalArgumentException(
+                    "Usuário é obrigatório!"
+            );
+        }
+    }
+
     public StockMovement(
             Product product,
             Integer quantity,
-            MovementType type
+            MovementType type,
+            User user
     ) {
         validateProduct(product);
         validateStock(quantity);
         validateType(type);
+        validateUser(user);
 
         this.product = product;
         this.quantity = quantity;
         this.type = type;
+        this.user = user;
     }
 
 }

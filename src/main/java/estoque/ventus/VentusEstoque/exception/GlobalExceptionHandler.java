@@ -104,6 +104,20 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handlerUserInactiveException(
             UserInactiveException exception
     ) {
-        return this.buildErrorResponse(HttpStatus.CONFLICT, exception.getMessage());
+        return this.buildErrorResponse(HttpStatus.FORBIDDEN, exception.getMessage());
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<ErrorResponse> handlerInvalidCredentialsException(
+            InvalidCredentialsException exception
+    ) {
+        return this.buildErrorResponse(HttpStatus.UNAUTHORIZED, exception.getMessage());
+    }
+
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handlerUserNotExistException(
+            UserNotFoundException exception
+    ) {
+        return this.buildErrorResponse(HttpStatus.NOT_FOUND, exception.getMessage());
     }
 }
