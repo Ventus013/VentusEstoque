@@ -10,10 +10,10 @@ import estoque.ventus.VentusEstoque.stockmovement.model.MovementType;
 import estoque.ventus.VentusEstoque.stockmovement.model.StockMovement;
 import estoque.ventus.VentusEstoque.users.UserService;
 import estoque.ventus.VentusEstoque.users.model.User;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Optional;
 
 @Service
 public class StockMovementService {
@@ -57,5 +57,11 @@ public class StockMovementService {
 
        return StockMovementMapper.toResponse(stockMovement);
 
+    }
+
+    public Page<StockMovementDtoResponse> findAll (Pageable pageable) {
+        Page<StockMovement> stockMovements = this.stockMovementRepository.findAll(pageable);
+
+        return stockMovements.map(StockMovementMapper::toResponse);
     }
 }

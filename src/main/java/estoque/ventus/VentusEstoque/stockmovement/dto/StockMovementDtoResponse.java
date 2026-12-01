@@ -6,15 +6,16 @@ import java.time.LocalDateTime;
 
 public record StockMovementDtoResponse (
 
-    Long id,
+        Long id,
 
-    Long productId,
+        Long productId,
 
-    String productName,
+        String productName,
 
-    Integer quantity,
+        Integer quantity,
 
-    MovementType type,
+        MovementType type,
 
-    LocalDateTime createdAt
-) {}
+        LocalDateTime createdAt,
+
+        Long userId) {}

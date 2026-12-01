@@ -82,6 +82,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/stock-movements")
                         .hasAnyRole("ADMIN", "EMPLOYEE")
 
+                        .requestMatchers(HttpMethod.GET, "/stock-movements")
+                        .hasRole("ADMIN")
+
                         .requestMatchers("/users/**")
                         .hasRole("ADMIN")
 
